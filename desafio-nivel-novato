@@ -1,0 +1,192 @@
+#include <stdio.h>
+#include <string.h>
+
+// Estrutura para representar uma carta do Super Trunfo
+typedef struct {
+    char estado[3];        // Sigla do estado (ex: SP, RJ)
+    char codigo[10];       // Código da carta
+    char cidade[30];       // Nome da cidade
+    int populacao;         // População em habitantes
+    float area;            // Área em km²
+    float pib;             // PIB em bilhões de reais
+    int pontos_turisticos; // Número de pontos turísticos
+    float densidade;       // Densidade populacional (calculada)
+    float pib_per_capita;  // PIB per capita (calculado)
+} Carta;
+
+// Função para calcular densidade populacional e PIB per capita
+void calcularDados(Carta *carta) {
+    carta->densidade = carta->populacao / carta->area;
+    carta->pib_per_capita = (carta->pib * 1000000000) / carta->populacao; // PIB em reais / população
+}
+
+// Função para exibir os dados de uma carta
+void exibirCarta(Carta carta, int numeroCarta) {
+    printf("\n=== CARTA %d ===\n", numeroCarta);
+    printf("Estado: %s\n", carta.estado);
+    printf("Código: %s\n", carta.codigo);
+    printf("Cidade: %s\n", carta.cidade);
+    printf("População: %d habitantes\n", carta.populacao);
+    printf("Área: %.2f km²\n", carta.area);
+    printf("PIB: R$ %.2f bilhões\n", carta.pib);
+    printf("Pontos Turísticos: %d\n", carta.pontos_turisticos);
+    printf("Densidade Populacional: %.2f hab/km²\n", carta.densidade);
+    printf("PIB per capita: R$ %.2f\n", carta.pib_per_capita);
+}
+
+// Função para comparar duas cartas baseado em um atributo específico
+void compararCartas(Carta carta1, Carta carta2, int atributoEscolhido) {
+    printf("\n*** COMPARAÇÃO DE CARTAS ***\n");
+    
+    // Variáveis para armazenar os valores comparados
+    float valor1, valor2;
+    char* nomeAtributo;
+    int maiorVence = 1; // 1 = maior vence, 0 = menor vence
+    
+    // Determinar qual atributo será comparado
+    switch(atributoEscolhido) {
+        case 1: // População
+            valor1 = carta1.populacao;
+            valor2 = carta2.populacao;
+            nomeAtributo = "População";
+            maiorVence = 1;
+            break;
+        case 2: // Área
+            valor1 = carta1.area;
+            valor2 = carta2.area;
+            nomeAtributo = "Área";
+            maiorVence = 1;
+            break;
+        case 3: // PIB
+            valor1 = carta1.pib;
+            valor2 = carta2.pib;
+            nomeAtributo = "PIB";
+            maiorVence = 1;
+            break;
+        case 4: // Pontos Turísticos
+            valor1 = carta1.pontos_turisticos;
+            valor2 = carta2.pontos_turisticos;
+            nomeAtributo = "Pontos Turísticos";
+            maiorVence = 1;
+            break;
+        case 5: // Densidade Populacional
+            valor1 = carta1.densidade;
+            valor2 = carta2.densidade;
+            nomeAtributo = "Densidade Populacional";
+            maiorVence = 0; // Menor valor vence
+            break;
+        case 6: // PIB per capita
+            valor1 = carta1.pib_per_capita;
+            valor2 = carta2.pib_per_capita;
+            nomeAtributo = "PIB per capita";
+            maiorVence = 1;
+            break;
+        default:
+            printf("Atributo inválido!\n");
+            return;
+    }
+    
+    // Exibir informações da comparação
+    printf("Atributo escolhido: %s\n", nomeAtributo);
+    printf("\nCarta 1 - %s (%s): ", carta1.cidade, carta1.estado);
+    
+    // Formatar a exibição do valor conforme o atributo
+    if (atributoEscolhido == 1) { // População
+        printf("%d habitantes\n", (int)valor1);
+    } else if (atributoEscolhido == 2 || atributoEscolhido == 5) { // Área ou Densidade
+        printf("%.2f\n", valor1);
+    } else if (atributoEscolhido == 3) { // PIB
+        printf("R$ %.2f bilhões\n", valor1);
+    } else if (atributoEscolhido == 4) { // Pontos Turísticos
+        printf("%d pontos\n", (int)valor1);
+    } else if (atributoEscolhido == 6) { // PIB per capita
+        printf("R$ %.2f\n", valor1);
+    }
+    
+    printf("Carta 2 - %s (%s): ", carta2.cidade, carta2.estado);
+    if (atributoEscolhido == 1) {
+        printf("%d habitantes\n", (int)valor2);
+    } else if (atributoEscolhido == 2 || atributoEscolhido == 5) {
+        printf("%.2f\n", valor2);
+    } else if (atributoEscolhido == 3) {
+        printf("R$ %.2f bilhões\n", valor2);
+    } else if (atributoEscolhido == 4) {
+        printf("%d pontos\n", (int)valor2);
+    } else if (atributoEscolhido == 6) {
+        printf("R$ %.2f\n", valor2);
+    }
+    
+    // Lógica de comparação usando if e if-else
+    printf("\nResultado: ");
+    
+    if (maiorVence == 1) {
+        // Para atributos onde o maior valor vence
+        if (valor1 > valor2) {
+            printf("Carta 1 (%s) venceu!\n", carta1.cidade);
+        } 
+        else if (valor1 < valor2) {
+            printf("Carta 2 (%s) venceu!\n", carta2.cidade);
+        }
+        else {
+            printf("Empate! Ambas as cartas têm o mesmo valor.\n");
+        }
+    } else {
+        // Para Densidade Populacional onde o menor valor vence
+        if (valor1 < valor2) {
+            printf("Carta 1 (%s) venceu!\n", carta1.cidade);
+        } 
+        else if (valor1 > valor2) {
+            printf("Carta 2 (%s) venceu!\n", carta2.cidade);
+        }
+        else {
+            printf("Empate! Ambas as cartas têm o mesmo valor.\n");
+        }
+    }
+}
+
+int main() {
+    printf("=== SUPER TRUNFO - COMPARAÇÃO DE CARTAS ===\n");
+    
+    // Criar e inicializar a primeira carta (São Paulo)
+    Carta carta1;
+    strcpy(carta1.estado, "SP");
+    strcpy(carta1.codigo, "SP001");
+    strcpy(carta1.cidade, "São Paulo");
+    carta1.populacao = 12300000;
+    carta1.area = 1521.11;
+    carta1.pib = 699.28;
+    carta1.pontos_turisticos = 15;
+    
+    // Criar e inicializar a segunda carta (Rio de Janeiro)
+    Carta carta2;
+    strcpy(carta2.estado, "RJ");
+    strcpy(carta2.codigo, "RJ001");
+    strcpy(carta2.cidade, "Rio de Janeiro");
+    carta2.populacao = 6748000;
+    carta2.area = 1200.25;
+    carta2.pib = 344.48;
+    carta2.pontos_turisticos = 12;
+    
+    // Calcular dados derivados para ambas as cartas
+    calcularDados(&carta1);
+    calcularDados(&carta2);
+    
+    // Exibir as cartas
+    exibirCarta(carta1, 1);
+    exibirCarta(carta2, 2);
+    
+    // ATRIBUTO ESCOLHIDO NO CÓDIGO
+    // Modifique este valor para testar diferentes atributos:
+    // 1 = População, 2 = Área, 3 = PIB, 4 = Pontos Turísticos, 
+    // 5 = Densidade Populacional, 6 = PIB per capita
+    int atributoParaComparar = 1; // População
+    
+    // Realizar a comparação
+    compararCartas(carta1, carta2, atributoParaComparar);
+    
+    // Exemplo adicional: comparar com densidade populacional
+    printf("\n\n--- COMPARAÇÃO COM DENSIDADE POPULACIONAL ---");
+    compararCartas(carta1, carta2, 5); // Densidade Populacional
+    
+    return 0;
+}
